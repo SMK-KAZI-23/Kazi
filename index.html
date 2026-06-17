@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kazi Industries – Mobile Mechanic, Roadside Assistance & Lawn Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0D0D0D;
+    --steel: #1A1F2E;
+    --steel-mid: #2B3347;
+    --amber: #E8910A;
+    --amber-light: #F5A623;
+    --green: #2D7A3A;
+    --green-light: #3A9A4A;
+    --white: #F5F2EC;
+    --white-pure: #FFFFFF;
+    --mid: #7A8090;
+    --light-border: rgba(255,255,255,0.08);
+    --display: 'Barlow Condensed', sans-serif;
+    --body: 'Inter', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--body);
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 4rem;
+    background: rgba(13,13,13,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--light-border);
+  }
+
+  .nav-logo {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--amber); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--amber);
+    color: var(--black) !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 4px;
+    font-weight: 600 !important;
+  }
+
+  .nav-cta:hover { background: var(--amber-light); color: var(--black) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 4rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(232,145,10,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,145,10,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,145,10,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; max-width: 820px; }
+
+  .hero-eyebrow {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 2px;
+    background: var(--amber);
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(3.5rem, 8vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 .accent { color: var(--amber); display: block; }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--mid);
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--amber);
+    color: var(--black);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.85rem 1.75rem;
+    border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: var(--amber-light); transform: translateY(-1px); }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid rgba(255,255,255,0.25);
+    color: var(--white);
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 0.85rem 1.75rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.05); }
+
+  /* ─── TRUST STRIP ─── */
+  .trust-strip {
+    border-top: 1px solid var(--light-border);
+    border-bottom: 1px solid var(--light-border);
+    padding: 2rem 4rem;
+    display: flex;
+    gap: 4rem;
+    align-items: center;
+    background: var(--steel);
+    overflow-x: auto;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .trust-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(232,145,10,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+  }
+
+  .trust-label {
+    font-size: 0.85rem;
+    color: var(--mid);
+    font-weight: 500;
+  }
+
+  .trust-label strong {
+    display: block;
+    font-size: 1rem;
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 6rem 4rem; }
+
+  .section-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 0.75rem;
+  }
+
+  h2 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .section-intro {
+    font-size: 1rem;
+    color: var(--mid);
+    line-height: 1.8;
+    max-width: 560px;
+    margin-bottom: 3.5rem;
+  }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--steel); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+    border: 2px solid var(--light-border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .service-card {
+    background: var(--black);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.25s;
+    cursor: default;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--amber);
+    transition: height 0.3s;
+  }
+
+  .service-card:hover { background: var(--steel-mid); }
+  .service-card:hover::before { height: 100%; }
+
+  .service-card.green-accent::before { background: var(--green-light); }
+
+  .service-number {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 4rem;
+    color: rgba(255,255,255,0.04);
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .service-icon-wrap {
+    width: 52px;
+    height: 52px;
+    border-radius: 6px;
+    background: rgba(232,145,10,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-card.green-accent .service-icon-wrap {
+    background: rgba(45,122,58,0.2);
+  }
+
+  .service-card h3 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.75rem;
+  }
+
+  .service-card p {
+    font-size: 0.9rem;
+    color: var(--mid);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .service-list li {
+    font-size: 0.82rem;
+    color: rgba(245,242,236,0.6);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .service-list li::before {
+    content: '—';
+    color: var(--amber);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .service-card.green-accent .service-list li::before { color: var(--green-light); }
+
+  /* ─── HOW IT WORKS ─── */
+  #how-it-works { background: var(--black); }
+
+  .steps-track {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+
+  .steps-track::before {
+    content: '';
+    position: absolute;
+    top: 2.4rem;
+    left: 12.5%;
+    right: 12.5%;
+    height: 1px;
+    background: var(--light-border);
+    z-index: 0;
+  }
+
+  .step {
+    padding: 0 1.5rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .step-dot {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--steel);
+    border: 1px solid var(--light-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--amber);
+    margin: 0 auto 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step h4 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.5rem;
+  }
+
+  .step p {
+    font-size: 0.85rem;
+    color: var(--mid);
+    line-height: 1.65;
+  }
+
+  /* ─── COVERAGE / MAP STYLE ─── */
+  #coverage {
+    background: var(--steel);
+    display: flex;
+    gap: 5rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .coverage-text { flex: 1; min-width: 280px; }
+
+  .coverage-visual {
+    flex: 1;
+    min-width: 280px;
+    background: var(--black);
+    border-radius: 8px;
+    padding: 2.5rem;
+    border: 1px solid var(--light-border);
+  }
+
+  .coverage-ring {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 2px dashed rgba(232,145,10,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    position: relative;
+  }
+
+  .coverage-ring::before {
+    content: '';
+    position: absolute;
+    inset: 24px;
+    border-radius: 50%;
+    border: 2px dashed rgba(232,145,10,0.5);
+  }
+
+  .coverage-ring-core {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--amber);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+  }
+
+  .coverage-label {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--mid);
+  }
+
+  .coverage-label strong {
+    display: block;
+    font-family: var(--display);
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--amber);
+    letter-spacing: 0.02em;
+  }
+
+  .coverage-perks {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .coverage-perks li {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+    color: rgba(245,242,236,0.75);
+    align-items: flex-start;
+  }
+
+  .perk-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--amber);
+    margin-top: 0.45rem;
+    flex-shrink: 0;
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  #testimonials { background: var(--black); }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .testi-card {
+    background: var(--steel);
+    border: 1px solid var(--light-border);
+    border-radius: 8px;
+    padding: 2rem;
+  }
+
+  .testi-stars {
+    color: var(--amber);
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+
+  .testi-body {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: rgba(245,242,236,0.8);
+    margin-bottom: 1.25rem;
+  }
+
+  .testi-author {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--mid);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: var(--steel);
+    display: flex;
+    gap: 5rem;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .contact-info { flex: 1; min-width: 280px; }
+
+  .contact-form-wrap {
+    flex: 1.2;
+    min-width: 300px;
+    background: var(--black);
+    border-radius: 8px;
+    padding: 2.5rem;
+    border: 1px solid var(--light-border);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  input, select, textarea {
+    background: var(--steel);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    color: var(--white);
+    font-family: var(--body);
+    font-size: 0.9rem;
+    padding: 0.7rem 1rem;
+    transition: border-color 0.2s;
+    outline: none;
+    width: 100%;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--amber);
+  }
+
+  select option { background: var(--steel); }
+
+  textarea { resize: vertical; min-height: 110px; }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .contact-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    background: rgba(232,145,10,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .contact-item-text {
+    font-size: 0.85rem;
+    color: var(--mid);
+    line-height: 1.6;
+  }
+
+  .contact-item-text strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--white);
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black);
+    border-top: 1px solid var(--light-border);
+    padding: 2.5rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.04em;
+    color: var(--white);
+  }
+
+  .footer-logo span { color: var(--amber); }
+
+  .footer-copy {
+    font-size: 0.8rem;
+    color: var(--mid);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 6rem 1.5rem 4rem; }
+    section { padding: 4rem 1.5rem; }
+    .trust-strip { padding: 1.5rem; gap: 2rem; }
+    .steps-track { grid-template-columns: 1fr 1fr; }
+    .steps-track::before { display: none; }
+    #coverage, #contact { flex-direction: column; gap: 2.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">KAZI<span>.</span>INDUSTRIES</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how-it-works">How it works</a></li>
+    <li><a href="#coverage">Coverage</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Get a quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">We come to you</p>
+    <h1>
+      We fix it.
+      <span class="accent">Where you are.</span>
+    </h1>
+    <p class="hero-sub">
+      Mobile mechanic services, roadside tire assistance, and lawn care — all from a crew that shows up on time and gets the job done right.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Book a service →</a>
+      <a href="tel:+16122174880" class="btn-outline">📞 Call now</a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-item">
+    <div class="trust-icon">⚡</div>
+    <div class="trust-label">
+      <strong>Same-Day</strong>
+      Available most days
+    </div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon">📍</div>
+    <div class="trust-label">
+      <strong>Mobile Only</strong>
+      We come to you
+    </div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon">🔧</div>
+    <div class="trust-label">
+      <strong>Licensed & Insured</strong>
+      Fully covered
+    </div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon">⭐</div>
+    <div class="trust-label">
+      <strong>5-Star Rated</strong>
+      Trusted locally
+    </div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon">💬</div>
+    <div class="trust-label">
+      <strong>Free Estimates</strong>
+      No surprise bills
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <p class="section-tag">What we do</p>
+  <h2>Three ways<br>we've got you covered</h2>
+  <p class="section-intro">From a dead battery in a parking lot to an overgrown lawn, Kazi Industries handles the jobs that slow your life down.</p>
+
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-number">01</div>
+      <div class="service-icon-wrap">🔧</div>
+      <h3>Mobile Mechanic</h3>
+      <p>Light-duty repairs and diagnostics delivered directly to your driveway, office, or wherever your vehicle sits.</p>
+      <ul class="service-list">
+        <li>Oil changes & fluid top-offs</li>
+        <li>Battery testing & replacement</li>
+        <li>Brake pad inspection & swap</li>
+        <li>Belt & hose checks</li>
+        <li>Check engine light diagnostics</li>
+        <li>Filter replacements</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="service-number">02</div>
+      <div class="service-icon-wrap">🛞</div>
+      <h3>Roadside Tire Help</h3>
+      <p>Stranded with a flat? We'll dispatch and get you rolling again — spare mount, plug, or swap, no tow needed.</p>
+      <ul class="service-list">
+        <li>Spare tire mounting</li>
+        <li>Flat tire plug & patch</li>
+        <li>Tire pressure check & fill</li>
+        <li>Lug nut torquing</li>
+        <li>On-site assessment</li>
+      </ul>
+    </div>
+
+    <div class="service-card green-accent">
+      <div class="service-number">03</div>
+      <div class="service-icon-wrap">🌿</div>
+      <h3>Lawn Care</h3>
+      <p>Keep your yard looking sharp without lifting a finger. Regular cuts or one-time clean-ups, we handle it all.</p>
+      <ul class="service-list">
+        <li>Weekly & biweekly mowing</li>
+        <li>Edging & trimming</li>
+        <li>Blowing & cleanup</li>
+        <li>One-time seasonal cuts</li>
+        <li>Basic yard debris removal</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works">
+  <p class="section-tag">The process</p>
+  <h2>Up and running<br>in four steps</h2>
+  <p class="section-intro" style="margin-bottom: 4rem;">No waiting rooms. No tow trucks. No stress. Here's how a Kazi Industries job works from start to finish.</p>
+
+  <div class="steps-track">
+    <div class="step">
+      <div class="step-dot">1</div>
+      <h4>Book it</h4>
+      <p>Call, text, or fill out the form. Tell us what's going on and where you're located.</p>
+    </div>
+    <div class="step">
+      <div class="step-dot">2</div>
+      <h4>We confirm</h4>
+      <p>You'll get a time window and a quote before anyone leaves the garage. No surprises.</p>
+    </div>
+    <div class="step">
+      <div class="step-dot">3</div>
+      <h4>We show up</h4>
+      <p>Our tech arrives fully stocked. You don't need to be an expert — that's our job.</p>
+    </div>
+    <div class="step">
+      <div class="step-dot">4</div>
+      <h4>Done & paid</h4>
+      <p>We wrap up, walk you through what was done, and take payment right on the spot.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COVERAGE -->
+<section id="coverage">
+  <div class="coverage-text">
+    <p class="section-tag">Service area</p>
+    <h2>Local.<br>Mobile.<br>Ready.</h2>
+    <p class="section-intro" style="margin-bottom: 2rem;">Kazi Industries serves the Twin Cities and surrounding areas, keeping response times short and prices fair.</p>
+
+    <ul class="coverage-perks">
+      <li><div class="perk-dot"></div>Fast dispatch — most jobs scheduled within 24 hours</li>
+      <li><div class="perk-dot"></div>At-home, workplace, or roadside — your call</li>
+      <li><div class="perk-dot"></div>Clear time windows so you're not stuck waiting</li>
+      <li><div class="perk-dot"></div>Rush bookings available for tire emergencies</li>
+    </ul>
+
+    <br><br>
+    <a href="#contact" class="btn-primary">Check your address →</a>
+  </div>
+
+  <div class="coverage-visual">
+    <div class="coverage-ring">
+      <div class="coverage-ring-core">📍</div>
+    </div>
+    <div class="coverage-label">
+      <strong>Twin Cities</strong>
+      and surrounding area
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <p class="section-tag">What customers say</p>
+  <h2>Real jobs.<br>Real people.</h2>
+  <p class="section-intro" style="margin-bottom: 3rem;">Don't take our word for it — here's what folks around the area are saying about Kazi Industries.</p>
+
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-body">"Got a flat on my way to work. Called Kazi and they were on-site within the hour. Had me back on the road before my first meeting. Unbelievable service."</p>
+      <p class="testi-author">— Marcus T., roadside tire</p>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-body">"Been using them for lawn care all summer. Yard looks better than it ever has, and they show up when they say they will. That alone is worth five stars."</p>
+      <p class="testi-author">— Denise R., lawn care</p>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-body">"My battery died in a parking garage downtown. Kazi came out, replaced it on the spot, and charged me a fair price. No games, no upsell. Just good work."</p>
+      <p class="testi-author">— James O., mobile mechanic</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-info">
+    <p class="section-tag">Get in touch</p>
+    <h2>Let's get<br>you sorted.</h2>
+    <p class="section-intro">Fill out the form and we'll get back to you fast — usually within a couple hours during business hours.</p>
+
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div class="contact-item-text">
+          <strong>Call or text</strong>
+          (612) 217-4880
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div class="contact-item-text">
+          <strong>Email</strong>
+          info@kazi-industries.com
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div class="contact-item-text">
+          <strong>Hours</strong>
+          Fri 3pm – 9pm, Sat & Sun 10am – 8pm
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form-wrap">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="fname">First name</label>
+        <input type="text" id="fname" placeholder="Jordan">
+      </div>
+      <div class="form-group">
+        <label for="lname">Last name</label>
+        <input type="text" id="lname" placeholder="Williams">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" placeholder="(555) 000-0000">
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@email.com">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="service">Service needed</label>
+      <select id="service">
+        <option value="">Select a service...</option>
+        <option>Mobile mechanic</option>
+        <option>Roadside tire help</option>
+        <option>Lawn care</option>
+        <option>Not sure — need advice</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="location">Your address or general area</label>
+      <input type="text" id="location" placeholder="Street, city, or landmark">
+    </div>
+
+    <div class="form-group">
+      <label for="message">Tell us what's going on</label>
+      <textarea id="message" placeholder="Describe the issue, the vehicle, or what your yard needs..."></textarea>
+    </div>
+
+    <button class="btn-primary" style="width:100%; justify-content:center; border:none; cursor:pointer; font-size:1rem;"
+      onclick="this.textContent='Request sent ✓'; this.style.background='#2D7A3A'; setTimeout(()=>{this.textContent='Send request →'; this.style.background='';},3000)">
+      Send request →
+    </button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">KAZI<span>.</span>INDUSTRIES</div>
+  <p class="footer-copy">Mobile Mechanic · Roadside Tire Assistance · Lawn Care</p>
+  <p class="footer-copy">© 2026 Kazi Industries. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
